@@ -25,15 +25,17 @@ Requisitos:
 ----------------------
 *   Tener el cdn de jQuery cargado en tu blog de blogger.
 
-customization visual:
---------------------
+Personaliza el buscador:
+------------------------
 
-Ejecuta `npm run dev` y abre `http://localhost:3000/customization.html` para personalizar el nombre o logo, los colores, los textos y la cantidad de resultados. La página muestra una vista previa en vivo y genera los bloques CSS, HTML y JavaScript para copiarlos en ese orden en una página de Blogger. Para generar la versión optimizada de producción y actualizar automáticamente `src/style.min.css`, ejecuta `bun run build` o `npm run build`; no es necesario cambiar el modo manualmente en la configuración.
+Puedes modificar las propiedades del buscador —nombre o logo, colores, textos y cantidad de resultados— en el [configurador visual](https://edeptec.github.io/blogger-blog-search-engine). La página muestra una vista previa en vivo y genera los códigos CSS, HTML y JavaScript listos para copiar en tu página de Blogger.
+
+También puedes ejecutar `npm run dev` y abrir `http://localhost:3000/customization.html` para usar el configurador localmente. Para generar la versión optimizada de producción y actualizar automáticamente `src/style.min.css`, ejecuta `bun run build` o `npm run build`.
 
 Como usarlo:
 ------------
 
-Para personalizar la versión actual y copiar sus códigos, usa el customization visual descrito arriba. Las instrucciones siguientes conservan el método manual.
+Para personalizar la versión actual y copiar sus códigos, usa el configurador visual descrito arriba. Las instrucciones siguientes conservan el método manual.
 
 1.  Crea una nueva página en tu blog de blogger. 
 ![](./public/crear-nueva-pagina.png)
