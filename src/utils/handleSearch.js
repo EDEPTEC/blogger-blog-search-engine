@@ -89,7 +89,7 @@ function handleSearch(searchText, data) {
   });
 
   // Show the number of the page that is being shown
-  if (totalPages > 1) {
+  if (totalPages > 0) {
     pagesInfo(index + 1);
   }
   renderContent(entry, 1);
