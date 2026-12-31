@@ -1,19 +1,25 @@
-//import("./style.css"); //uncomment this line on development mode
 import { searchSettings } from "./config/searchSettings.js";
 import { fetchData } from "./services/apiService.js";
 import handleSearch from "./utils/handleSearch.js";
 import searchResultsComponent from "./components/searchResultsComponent.js";
 
+if (process.env.NODE_ENV === "development") {
+  require("./style.css");
+}
 
 jQuery(async function () {
+  const searchRoot = document.getElementById("searchEngineRoot");
+  Object.entries(searchSettings.colors).forEach(([property, value]) => {
+    searchRoot.style.setProperty(property, value);
+  });
+
   $("#searchEngineRoot").html(`<div class="search-logo" id="logo"></div>
       <div class="search-input-container">
         <input
           type="text"
           name=""
           id="searchInput"
-          placeholder="Ingrese el termino de busqueda."
-        /><span id="postPageSearchBtn">🔎︎</span>
+        /><button type="button" id="postPageSearchBtn"></button>
       </div>
       <p class="posts-search-info"></p>
       <div class="search-results-container" id="searchResultsContainer"></div>`);
@@ -26,12 +32,16 @@ jQuery(async function () {
   let searchInput = $("#searchInput");
   let postPageSearchBtn = $("#postPageSearchBtn");
 
+  searchInput.attr("placeholder", searchSettings.searchPlaceholder);
+  postPageSearchBtn.text(searchSettings.searchButtonText);
+  postPageSearchBtn.attr("aria-label", searchSettings.searchButtonText);
+
   const url = new URL(window.location.href);
 
   const params = url.searchParams;
   const searchParam = params.get("search");
 
-  searchInfo.html(`Bienvenido! Para comenzar ingrese el termino de busqueda.`);
+  searchInfo.text(searchSettings.initialMessage);
 
   try {
     let data = await fetchData();
@@ -41,11 +51,28 @@ jQuery(async function () {
       searchInput.val(searchParam);
     }
 
-    $("#logo").append(
-      searchSettings.textOrImgUrl.match("^https?://")
-        ? `<img src="${searchSettings.textOrImgUrl}" alt="Logo del blog">` //
-        : `<p>${searchSettings.textOrImgUrl}</p>`
-    );
+    const logoElement = document.getElementById("logo");
+    const logoUrl = (() => {
+      try {
+        const parsedUrl = new URL(searchSettings.textOrImgUrl);
+        return ["http:", "https:"].includes(parsedUrl.protocol)
+          ? parsedUrl.href
+          : null;
+      } catch {
+        return null;
+      }
+    })();
+
+    if (logoUrl) {
+      const image = document.createElement("img");
+      image.src = logoUrl;
+      image.alt = "Logo del blog";
+      logoElement.append(image);
+    } else {
+      const title = document.createElement("p");
+      title.textContent = searchSettings.textOrImgUrl;
+      logoElement.append(title);
+    }
 
     let searchText = "";
 

@@ -17,8 +17,8 @@
     "webpack-dev-server": "^6.4.1"
   },
   "scripts": {
-    "dev": "webpack serve",
-    "build": "webpack",
+    "dev": "webpack serve --mode development",
+    "build": "webpack --mode production && node generate-min-css.js && node generate-codes.js && node update-readme.js",
     "build:codes": "node generate-codes.js",
     "update-readme": "node update-readme.js"
   }
