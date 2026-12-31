@@ -73,8 +73,6 @@ function handleSearch(searchText, data) {
     );
   };
 
-  let currentPage = 1;
-
   // Add an event listener to each pagination link
   $(".page-number").each((index, e) => {
     $(e).on("click", function () {
@@ -90,7 +88,7 @@ function handleSearch(searchText, data) {
 
   // Show the number of the page that is being shown
   if (totalPages > 0) {
-    pagesInfo(index + 1);
+    pagesInfo(1);
   }
   renderContent(entry, 1);
 }
