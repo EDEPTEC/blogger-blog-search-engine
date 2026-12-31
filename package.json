@@ -2,19 +2,19 @@
   "name": "blogger-blog-search-engine",
   "version": "1.0.0",
   "dependencies": {
-    "css-loader": "^6.7.4",
-    "html-webpack-plugin": "^5.5.1",
-    "jquery": "^3.7.1",
-    "style-loader": "^3.3.3",
-    "webpack": "^5.84.0"
+    "css-loader": "^7.1.5",
+    "html-webpack-plugin": "^5.6.8",
+    "jquery": "^4.1.0",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.114.5"
   },
   "devDependencies": {
     "css-minimizer-webpack-plugin": "8.0.0",
-    "dotenv-webpack": "^9.0.0",
+    "dotenv-webpack": "^10.0.0",
     "markdown-code-blocks": "^0.0.1",
-    "mini-css-extract-plugin": "^2.9.4",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.2.2"
+    "mini-css-extract-plugin": "^2.10.2",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
   },
   "scripts": {
     "dev": "webpack serve",
