@@ -89,8 +89,9 @@ function handleSearch(searchText, data) {
   });
 
   // Show the number of the page that is being shown
-
-  pagesInfo(currentPage);
+  if (totalPages > 1) {
+    pagesInfo(index + 1);
+  }
   renderContent(entry, 1);
 }
 
