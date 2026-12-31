@@ -34,6 +34,9 @@ jobs:
       - name: Verify customization page
         run: test -s dist/customization.html
 
+      - name: Set customization page as the Pages homepage
+        run: cp dist/customization.html dist/index.html && cmp -s dist/customization.html dist/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
