@@ -23,7 +23,7 @@ Tecnologías utilizada:
 
 Requisitos:
 ----------------------
-*   Tener el cdn de jQuery cargado en tu blog de blogger.
+*   Tener jQuery cargado en tu blog de Blogger. Si todavía no lo tienes, puedes copiar directamente el código de [codes/index.html](./codes/index.html), que ya incluye el CDN de jQuery.
 
 Personaliza el buscador:
 ------------------------
