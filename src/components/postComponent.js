@@ -75,22 +75,20 @@ const postComponent = (post) => {
 
   // Create a string of HTML content for the post
   const texto_divs = `
-    <a target ="_blank" class = "post-content__url" href = "${postLink}"><p>${
-    post.title.$t
-  }</p></a>
+    <a target ="_blank" class = "post-content__url" href = "${postLink}"><p>${post.title.$t
+    }</p></a>
       <p class="post-content__info">
                 <span class ="post-date" >${postDatePublished}</span> - ${postContent.slice(
-    0,
-    200
-  )}${postContent.length > 200 ? "..." : ""} 
+      0,
+      200
+    )}${postContent.length > 200 ? "..." : ""} 
               </p>
-              <p class="post-content-tags">${
-                post.category !== undefined
-                  ? post.category
-                      .map((e) => `<span class= "tag-text">${e.term}</span>`)
-                      .join("")
-                  : `<span class= "tag-text">No tags found</span>`
-              }</p>
+              <p class="post-content-tags">${post.category !== undefined
+      ? post.category
+        .map((e) => `<span class= "tag-text">${e.term}</span>`)
+        .join("")
+      : `<span class= "tag-text">No tags found</span>`
+    }</p>
               <p class="post-content__ad">
                   <span><b>Autor:</b> ${post.author[0].name.$t}</span> |
                   <span><b>Ultima actualización:</b> ${postDateUpdated}</span>

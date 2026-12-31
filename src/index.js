@@ -1,8 +1,11 @@
 //import("./style.css"); //uncomment this line on development mode
 import { searchSettings } from "./config/searchSettings.js";
+import { fetchData } from "./services/apiService.js";
 import handleSearch from "./utils/handleSearch.js";
+import searchResultsComponent from "./components/searchResultsComponent.js";
 
-jQuery(function () {
+
+jQuery(async function () {
   $("#searchEngineRoot").html(`<div class="search-logo" id="logo"></div>
       <div class="search-input-container">
         <input
@@ -15,6 +18,10 @@ jQuery(function () {
       <p class="posts-search-info"></p>
       <div class="search-results-container" id="searchResultsContainer"></div>`);
 
+  // DOM elements for pagination information and container
+  const searchResultsContainer = $("#searchResultsContainer");
+  searchResultsContainer.html(searchResultsComponent());
+
   let searchInfo = $(".posts-search-info");
   let searchInput = $("#searchInput");
   let postPageSearchBtn = $("#postPageSearchBtn");
@@ -24,31 +31,38 @@ jQuery(function () {
   const params = url.searchParams;
   const searchParam = params.get("search");
 
-  if (searchParam) {
-    handleSearch(searchParam);
-    searchInput.val(searchParam);
-  }
-
-  $("#logo").append(
-    searchSettings.textOrImgUrl.match("^https?://")
-      ? `<img src="${searchSettings.textOrImgUrl}" alt="Logo del blog">` //
-      : `<p>${searchSettings.textOrImgUrl}</p>`
-  );
-
   searchInfo.html(`Bienvenido! Para comenzar ingrese el termino de busqueda.`);
 
-  let searchText = "";
+  try {
+    let data = await fetchData();
 
-  searchInput.on("input", function () {
-    searchText = searchInput.val().toLocaleLowerCase();
-  });
+    if (searchParam) {
+      handleSearch(searchParam, data);
+      searchInput.val(searchParam);
+    }
 
-  postPageSearchBtn.on("click", function () {
-    handleSearch(searchText);
-  });
+    $("#logo").append(
+      searchSettings.textOrImgUrl.match("^https?://")
+        ? `<img src="${searchSettings.textOrImgUrl}" alt="Logo del blog">` //
+        : `<p>${searchSettings.textOrImgUrl}</p>`
+    );
 
-  searchInput.on("keydown", function (Key) {
-    if (Key.key !== "Enter") return;
-    handleSearch(searchText);
-  });
+    let searchText = "";
+
+    searchInput.on("input", function () {
+      searchText = searchInput.val().toLocaleLowerCase();
+    });
+
+    postPageSearchBtn.on("click", function () {
+      handleSearch(searchText, data);
+    });
+
+    searchInput.on("keydown", function (Key) {
+      if (Key.key !== "Enter") return;
+      handleSearch(searchText, data);
+    });
+  } catch (e) {
+    searchInfo.html("Ha ocurrido un error al obtener los datos. Por favor recargue la pagina.");
+    return;
+  }
 });
