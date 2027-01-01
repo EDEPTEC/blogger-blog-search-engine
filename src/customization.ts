@@ -1,4 +1,6 @@
+// @ts-expect-error CSS is loaded by the bundler and has no TypeScript module declaration.
 import "./customization.css";
+// @ts-expect-error The bundler handles the ?raw CSS import.
 import baseStyles from "./style.min.css?raw";
 
 const defaultColors = {
@@ -24,14 +26,14 @@ const fieldIds = [
   "initialMessage",
 ];
 const previewContent = document
-  .getElementById("previewFrame")
-  .attachShadow({ mode: "open" });
+  .getElementById("previewFrame")?.attachShadow({ mode: "open" });
+
 const status = document.getElementById("builderStatus");
 let searchEngineBundle = "";
 
-function escapeHtml(value) {
+function escapeHtml(value: string) {
   return String(value).replace(/[&<>"']/g, (character) => {
-    const entities = {
+    const entities: Record<string, string> = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
@@ -42,7 +44,7 @@ function escapeHtml(value) {
   });
 }
 
-function isImageUrl(value) {
+function isImageUrl(value: string) {
   try {
     const url = new URL(value);
     return ["http:", "https:"].includes(url.protocol);
@@ -51,34 +53,36 @@ function isImageUrl(value) {
   }
 }
 
-function collectSettings() {
+function collectSettings() : Partial<DefaultSettings>{
   const colors = Object.fromEntries(
-    Array.from(document.querySelectorAll("[data-color]")).map((input) => [
+    Array.from(document.querySelectorAll("[data-color]") as NodeListOf<HTMLInputElement>).map((input) => [
       input.dataset.color,
       input.value,
     ])
   );
-  colors["--radio-borde"] = `${document.getElementById("borderRadius").value}px`;
+  colors["--radio-borde"] = `${(document.getElementById("borderRadius") as HTMLInputElement)?.value}px`;
 
   return {
-    blogUrl: document.getElementById("blogUrl").value.trim().replace(/\/+$/, ""),
-    textOrImgUrl: document.getElementById("textOrImgUrl").value.trim(),
+    blogUrl: (document.getElementById("blogUrl") as HTMLInputElement)?.value.trim().replace(/\/+$/, ""),
+    textOrImgUrl: (document.getElementById("textOrImgUrl") as HTMLInputElement)?.value.trim(),
     resultsPerPage: Math.max(
       1,
-      Math.min(100, Number(document.getElementById("resultsPerPage").value) || 10)
+      Math.min(100, Number((document.getElementById("resultsPerPage") as HTMLInputElement)?.value) || 10)
     ),
-    searchPlaceholder: document.getElementById("searchPlaceholder").value,
-    searchButtonText: document.getElementById("searchButtonText").value || "🔎",
-    initialMessage: document.getElementById("initialMessage").value,
+    searchPlaceholder: (document.getElementById("searchPlaceholder") as HTMLInputElement)?.value,
+    searchButtonText: (document.getElementById("searchButtonText") as HTMLInputElement)?.value || "🔎",
+    initialMessage: (document.getElementById("initialMessage") as HTMLInputElement)?.value,
     colors,
   };
 }
 
-function makePreview(settings) {
-  const logo = isImageUrl(settings.textOrImgUrl)
-    ? `<img src="${escapeHtml(settings.textOrImgUrl)}" alt="Logo del blog">`
+function makePreview(settings : Partial<DefaultSettings>) {
+  if (!previewContent) return;
+
+  const logo = isImageUrl(settings.textOrImgUrl || "")
+    ? `<img src="${escapeHtml(settings.textOrImgUrl || "")}" alt="Logo del blog">`
     : `<p>${escapeHtml(settings.textOrImgUrl || "Nombre o logo de tu blog")}</p>`;
-  const variables = Object.entries(settings.colors)
+  const variables = Object.entries(settings.colors || {})
     .map(([name, value]) => `${name}:${value};`)
     .join("");
 
@@ -86,10 +90,10 @@ function makePreview(settings) {
     <div class="posts-search-container container" style="${variables}">
       <div class="search-logo">${logo}</div>
       <div class="search-input-container">
-        <input type="text" placeholder="${escapeHtml(settings.searchPlaceholder)}">
-        <button type="button" id="postPageSearchBtn">${escapeHtml(settings.searchButtonText)}</button>
+        <input type="text" placeholder="${escapeHtml(settings.searchPlaceholder || "Ingrese el termino de busqueda.")}">
+        <button type="button" id="postPageSearchBtn">${escapeHtml(settings.searchButtonText || "🔎")}</button>
       </div>
-      <p class="posts-search-info">${escapeHtml(settings.initialMessage)}</p>
+      <p class="posts-search-info">${escapeHtml(settings.initialMessage || "Bienvenido! Para comenzar ingrese el termino de busqueda.")}</p>
       <p class="posts-search-info">Se encontraron <b>5</b> resultados para el termino de busqueda : <b>"ar"</b></p>
       <div class="search-results-container" id="searchResultsContainer">
         <div class="pagination-container-info">
@@ -122,7 +126,7 @@ function makePreview(settings) {
     </div>`;
 }
 
-function safeJson(value) {
+function safeJson(value : any) {
   return JSON.stringify(value)
     .replace(/</g, "\\u003c")
     .replace(/>/g, "\\u003e")
@@ -131,15 +135,13 @@ function safeJson(value) {
     .replace(/\u2029/g, "\\u2029");
 }
 
-function updateCodes(settings) {
-  document.getElementById("cssCode").value =
-    `<style type="text/css">\n${baseStyles}\n</style>`;
-  document.getElementById("htmlCode").value =
-    '<div id="searchEngineRoot" class="posts-search-container container"></div>';
-  document.getElementById("javascriptCode").value = searchEngineBundle
+function updateCodes(settings : Partial<DefaultSettings>) {
+  (document.getElementById("cssCode") as HTMLTextAreaElement).value = `<style type="text/css">\n${baseStyles}\n</style>`;
+  (document.getElementById("htmlCode") as HTMLTextAreaElement).value = '<div id="searchEngineRoot" class="posts-search-container container"></div>';
+  (document.getElementById("javascriptCode") as HTMLTextAreaElement).value = searchEngineBundle
     ? `<script type="text/javascript">\nwindow.BloggerSearchSettings = ${safeJson(settings)};\n${searchEngineBundle}\n</script>`
     : "";
-  document.getElementById("completeCode").value = searchEngineBundle
+  (document.getElementById("completeCode") as HTMLTextAreaElement).value = searchEngineBundle
     ? `<style type="text/css">\n${baseStyles}\n</style>\n\n<div id="searchEngineRoot" class="posts-search-container container"></div>\n\n<script type="text/javascript">\nwindow.BloggerSearchSettings = ${safeJson(settings)};\n${searchEngineBundle}\n</script>
     `
     : "";
@@ -147,8 +149,8 @@ function updateCodes(settings) {
 
 function refresh() {
   const settings = collectSettings();
-  document.getElementById("borderRadiusValue").value =
-    `${document.getElementById("borderRadius").value} px`;
+  (document.getElementById("borderRadiusValue") as HTMLTextAreaElement).value =
+    `${(document.getElementById("borderRadius") as HTMLInputElement).value} px`;
   makePreview(settings);
   updateCodes(settings);
 }
@@ -160,39 +162,47 @@ async function loadBundle() {
   }
   searchEngineBundle = await response.text();
   refresh();
+  const status = document.getElementById("status") as HTMLParagraphElement;
   status.textContent = "Códigos listos para copiar.";
   status.classList.remove("error");
 }
 
 for (const id of fieldIds) {
-  document.getElementById(id).addEventListener("input", refresh);
+  (document.getElementById(id) as HTMLInputElement).addEventListener("input", refresh);
 }
 document.querySelectorAll("[data-color]").forEach((input) => {
-  input.addEventListener("input", refresh);
+  (input as HTMLInputElement).addEventListener("input", refresh);
 });
-document.getElementById("borderRadius").addEventListener("input", refresh);
+(document.getElementById("borderRadius") as HTMLInputElement).addEventListener("input", refresh);
 
-document.getElementById("resetSettings").addEventListener("click", () => {
-  document.getElementById("blogUrl").value = "";
-  document.getElementById("textOrImgUrl").value = "Nombre o logo de tu blog";
-  document.getElementById("resultsPerPage").value = "10";
-  document.getElementById("searchPlaceholder").value = "Ingrese el termino de busqueda.";
-  document.getElementById("searchButtonText").value = "🔎";
-  document.getElementById("initialMessage").value =
+  (document.getElementById("resetSettings") as HTMLButtonElement).addEventListener("click", () => {
+  (document.getElementById("blogUrl") as HTMLInputElement).value = "";
+  (document.getElementById("textOrImgUrl") as HTMLInputElement).value = "Nombre o logo de tu blog";
+  (document.getElementById("resultsPerPage") as HTMLInputElement).value = "10";
+  (document.getElementById("searchPlaceholder") as HTMLInputElement).value = "Ingrese el termino de busqueda.";
+  (document.getElementById("searchButtonText") as HTMLInputElement).value = "🔎";
+  (document.getElementById("initialMessage") as HTMLInputElement).value =
     "Bienvenido! Para comenzar ingrese el termino de busqueda.";
-  document.getElementById("borderRadius").value = "12";
-  document.querySelectorAll("[data-color]").forEach((input) => {
-    input.value = defaultColors[input.dataset.color];
+  (document.getElementById("borderRadius") as HTMLInputElement).value = "12";
+  (document.querySelectorAll("[data-color]") as NodeListOf<HTMLInputElement>).forEach((input) => {
+    const colorName = input.dataset.color as keyof typeof defaultColors;
+    if (colorName in defaultColors) {
+      input.value = defaultColors[colorName];
+    }
   });
   refresh();
 });
 
-document.querySelectorAll("[data-copy]").forEach((button) => {
+document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
   button.addEventListener("click", async () => {
-    const code = document.getElementById(button.dataset.copy);
+    const copyTarget = button.dataset.copy;
+    if (!copyTarget) return;
+    const code = document.getElementById(copyTarget) as HTMLTextAreaElement;
     if (!code.value) {
-      status.textContent = "El código JavaScript todavía no está disponible.";
-      status.classList.add("error");
+      if (status) {
+        status.textContent = "El código JavaScript todavía no está disponible.";
+        status.classList.add("error");
+      }
       return;
     }
 
@@ -202,18 +212,24 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       code.focus();
       code.select();
       if (!document.execCommand("copy")) {
-        status.textContent = "No se pudo copiar. Selecciona y copia el código manualmente.";
-        status.classList.add("error");
+        if (status) {
+          status.textContent = "No se pudo copiar. Selecciona y copia el código manualmente.";
+          status.classList.add("error");
+        }
         return;
       }
     }
-    status.textContent = `${button.textContent.trim()} copiado.`;
-    status.classList.remove("error");
+    if (status) {
+      status.textContent = `${button.textContent.trim()} copiado.`;
+      status.classList.remove("error");
+    }
   });
 });
 
 refresh();
 loadBundle().catch((error) => {
-  status.textContent = error.message;
-  status.classList.add("error");
+  if (status) {
+    status.textContent = error.message;
+    status.classList.add("error");
+  }
 });

@@ -5,7 +5,7 @@
  * @param {*} text - The search query.
  * @returns {Array} - The filtered posts.
  */
-function filterPosts(data, text) {
+function filterPosts(data : Data, text : string) : Post[] {
     const query = text
         .toLowerCase()
         .normalize("NFD")

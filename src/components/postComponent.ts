@@ -24,7 +24,7 @@ import { searchSettings } from "../config/searchSettings";
  * const postComponent = postComponent(post);
  * document.body.append(postComponent);
  */
-const postComponent = (post) => {
+const postComponent = (post: Post) : HTMLDivElement => {
   const postContainer = document.createElement("div");
   postContainer.classList.add("post-searched__content");
 

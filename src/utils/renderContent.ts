@@ -6,7 +6,7 @@ import { searchSettings } from "../config/searchSettings";
  * @param {Array} data - The posts data array.
  * @param {Number} pageNumber - The page number to render.
  */
-function renderContent(data, pageNumber) {
+function renderContent(data: Post[], pageNumber: number) {
   const postsResultsContainer = $(".posts-results-container");
 
   postsResultsContainer.html("");

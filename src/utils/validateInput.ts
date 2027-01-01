@@ -4,7 +4,7 @@
  * @returns {boolean} - True if the text is valid, false otherwise
  * A valid text is a string that contains only alphanumeric characters and spaces
  */
-export default function validateInput(text) {
+export default function validateInput(text : string) {
   let re = new RegExp(/^[A-Za-z0-9\s]+$/g);
   text.trim();
 

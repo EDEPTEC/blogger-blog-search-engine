@@ -13,7 +13,7 @@ import filterPosts from "./filterPosts";
  * @param {string} searchText - The search text to be used to fetch the data from the API.
  * @param {Object} data - The data to be used to render the search results.
  */
-function handleSearch(searchText, data) {
+function handleSearch(searchText: string, data : Data) {
 
   // Function to refetch data from the API if there are new posts
   const refetchData = async () => {
@@ -67,7 +67,7 @@ function handleSearch(searchText, data) {
 
   let PaginationInfoTop = $(".pagination-container-info");
 
-  const pagesInfo = (page) => {
+  const pagesInfo = (page : number) => {
     PaginationInfoTop.html(
       `<p>Pagina <b>${page}</b> de <b>${totalPages}</b></p>`
     );
