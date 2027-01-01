@@ -31,8 +31,6 @@ const postComponent = (post: Post) : HTMLDivElement => {
   let postLink = "";
   let postContent = "";
 
-  console.log(post);
-
   // Get the post's content and extract the description text
   let $c = $("<div>").html(post.content.$t);
   if ($c.find("p.blog-post-description").text()) {
