@@ -89,6 +89,8 @@ function handleSearch(searchText, data) {
   // Show the number of the page that is being shown
   if (totalPages > 0) {
     pagesInfo(1);
+  } else {
+    PaginationInfoTop.html("");
   }
   renderContent(entry, 1);
 }
