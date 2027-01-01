@@ -7,7 +7,7 @@ import { searchSettings } from "../config/searchSettings";
  *
  * @returns {number} The number of pages needed.
  */
-export default function setPagination(length) {
+export default function setPagination(length : number) : number {
   const paginationContainer = $("#pagination");
 
   // Calculate the number of pages needed based on the number of posts

@@ -4,7 +4,7 @@
  * The pagination container div contains an unordered list with id "pagination".
  * @returns {string} The HTML string of the search results component.
  */
-export default function searchResultsComponent() {
+export default function searchResultsComponent(): string {
   return ` 
         <div class="pagination-container-info"></div>
         <div class="posts-results-container"></div>

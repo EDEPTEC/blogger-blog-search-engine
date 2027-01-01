@@ -1,5 +1,5 @@
-const defaultSettings = {
-  blogUrl: process.env.NODE_ENV === "development" ? process.env.BLOG_URL : "", // Url del blog ej https://blogDeejemplo.blogger.com
+const defaultSettings : DefaultSettings = {
+  blogUrl: process.env.NODE_ENV === "development" ? process.env.BLOG_URL || "" : "", // Url del blog ej https://blogDeejemplo.blogger.com
   textOrImgUrl: "Nombre o logo de tu blog", // Texto o logo del blog
   resultsPerPage: 10,
   searchPlaceholder: "Ingrese el termino de busqueda.",
@@ -36,7 +36,12 @@ const defaultSettings = {
   ],
 };
 
-const customSettings = window.BloggerSearchSettings || {};
+const customSettings =
+  (window as Window & {
+    BloggerSearchSettings?: Partial<Omit<typeof defaultSettings, "colors">> & {
+      colors?: Partial<typeof defaultSettings.colors>;
+    };
+  }).BloggerSearchSettings || {};
 
 export const searchSettings = {
   ...defaultSettings,

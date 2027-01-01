@@ -11,8 +11,8 @@ module.exports = (_env, argv = {}) => {
   return {
     mode,
     entry: {
-      index: "./src/index.js",
-      customization: "./src/customization.js",
+      index: "./src/index.ts",
+      customization: "./src/customization.ts",
     },
     output: {
       path: __dirname + "/dist",
@@ -21,6 +21,11 @@ module.exports = (_env, argv = {}) => {
     },
     module: {
       rules: [
+        {
+          test: /\.(js|ts)$/i,
+          exclude: /node_modules/,
+          use: "ts-loader",
+        },
         {
           test: /\.css$/i,
           oneOf: [
@@ -40,6 +45,9 @@ module.exports = (_env, argv = {}) => {
           jquery: "jQuery", // Solo excluye jQuery en producción
         }
       : {},
+    resolve: {
+      extensions: [".js", ".ts", ".json"],
+    },
     plugins: [
       new Dotenv(),
       new MiniCssExtractPlugin({ filename: "[name].css" }),

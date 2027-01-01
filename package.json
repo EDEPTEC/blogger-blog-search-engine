@@ -9,10 +9,14 @@
     "webpack": "^5.114.5"
   },
   "devDependencies": {
+    "@types/jquery": "^4.0.1",
+    "@types/node": "^26.6.12",
     "css-minimizer-webpack-plugin": "8.0.0",
     "dotenv-webpack": "^10.0.0",
     "markdown-code-blocks": "^0.0.1",
     "mini-css-extract-plugin": "^2.10.2",
+    "ts-loader": "^10.0.2",
+    "typescript": "^7.1.2",
     "webpack-cli": "^8.0.0",
     "webpack-dev-server": "^6.4.1"
   },
@@ -20,6 +24,7 @@
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production && node generate-min-css.js && node generate-codes.js && node update-readme.js",
     "build:codes": "node generate-codes.js",
-    "update-readme": "node update-readme.js"
+    "update-readme": "node update-readme.js",
+    "typecheck": "tsc --noEmit"
   }
 }

@@ -1,7 +1,7 @@
-import { searchSettings } from "./config/searchSettings.js";
-import { fetchData } from "./services/apiService.js";
-import handleSearch from "./utils/handleSearch.js";
-import searchResultsComponent from "./components/searchResultsComponent.js";
+import { searchSettings } from "./config/searchSettings.ts";
+import { fetchData } from "./services/apiService.ts";
+import handleSearch from "./utils/handleSearch.ts";
+import searchResultsComponent from "./components/searchResultsComponent.ts";
 
 if (process.env.NODE_ENV === "development") {
   require("./style.css");
@@ -10,7 +10,7 @@ if (process.env.NODE_ENV === "development") {
 jQuery(async function () {
   const searchRoot = document.getElementById("searchEngineRoot");
   Object.entries(searchSettings.colors).forEach(([property, value]) => {
-    searchRoot.style.setProperty(property, value);
+    searchRoot?.style.setProperty(property, value);
   });
 
   $("#searchEngineRoot").html(`<div class="search-logo" id="logo"></div>
@@ -29,7 +29,7 @@ jQuery(async function () {
   searchResultsContainer.html(searchResultsComponent());
 
   let searchInfo = $(".posts-search-info");
-  let searchInput = $("#searchInput");
+  let searchInput = $("#searchInput") as JQuery<HTMLInputElement>;
   let postPageSearchBtn = $("#postPageSearchBtn");
 
   searchInput.attr("placeholder", searchSettings.searchPlaceholder);
@@ -67,17 +67,17 @@ jQuery(async function () {
       const image = document.createElement("img");
       image.src = logoUrl;
       image.alt = "Logo del blog";
-      logoElement.append(image);
+      logoElement?.append(image);
     } else {
       const title = document.createElement("p");
       title.textContent = searchSettings.textOrImgUrl;
-      logoElement.append(title);
+      logoElement?.append(title);
     }
 
     let searchText = "";
 
     searchInput.on("input", function () {
-      searchText = searchInput.val().toLocaleLowerCase();
+      searchText = searchInput.val()?.toLocaleLowerCase() as string;
     });
 
     postPageSearchBtn.on("click", function () {
